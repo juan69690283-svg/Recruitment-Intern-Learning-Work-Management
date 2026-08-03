@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<!-- saved from url=(0167)file:///D:/%E5%AE%9E%E4%B9%A0%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88/%E5%AE%9E%E4%B9%A0%E7%94%9F%E5%AD%A6%E4%B9%A0%E6%96%87%E6%A1%A3%E7%BB%88%E7%89%88/index.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>招聘实习生学习与工作管理平台</title>
+  <script src="./招聘实习生学习与工作管理平台_files/marked.min.js.下载"></script>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #667085;
+      --line: #dde3ee;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #168a55;
+      --amber: #b7791f;
+      --red: #c2413b;
+      --soft-blue: #eef5ff;
+      --soft-green: #edf8f2;
+      --soft-amber: #fff7e8;
+      --radius: 8px;
+      --shadow: 0 10px 24px rgba(26, 35, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 14px;
+      color: #fff;
+      background: var(--primary);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover { background: var(--primary-dark); }
+    button.secondary { color: var(--text); background: #eef1f6; }
+    button.secondary:hover { background: #dfe5ef; }
+    button.danger { background: var(--red); }
+    button.danger:hover { background: #a93632; }
+    button.ghost { color: var(--primary); background: transparent; padding: 6px 8px; }
+    button.ghost:hover { background: var(--soft-blue); }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 11px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: #344054;
+      background: #f2f5fa;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      font-weight: 800;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .role-switch {
+      display: flex;
+      gap: 8px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7f9fc;
+    }
+
+    .role-switch button {
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .role-switch button.active {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      min-height: calc(100vh - 68px);
+    }
+
+    .sidebar {
+      padding: 20px 14px;
+      border-right: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 11px 12px;
+      border-radius: 7px;
+      color: #344054;
+      background: transparent;
+      text-align: left;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--soft-blue);
+      font-weight: 700;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .page-title h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .page-title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .two-col {
+      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .card-body { padding: 18px; }
+    .card-title { margin: 0 0 12px; font-size: 17px; }
+
+    .module-list {
+      display: grid;
+      gap: 10px;
+      max-height: calc(100vh - 190px);
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .module-item {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .module-item.active {
+      border-color: #9ec5ff;
+      background: var(--soft-blue);
+    }
+
+    .module-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge.gray { color: #475467; background: #eef1f6; }
+    .badge.amber { color: var(--amber); background: var(--soft-amber); }
+    .badge.green { color: var(--green); background: var(--soft-green); }
+    .badge.blue { color: var(--primary); background: var(--soft-blue); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .markdown {
+      max-width: 960px;
+      overflow-wrap: anywhere;
+    }
+
+    .markdown h1, .markdown h2, .markdown h3 { line-height: 1.3; }
+    .markdown h1 { font-size: 26px; }
+    .markdown h2 { margin-top: 28px; font-size: 21px; }
+    .markdown h3 { margin-top: 22px; font-size: 17px; }
+    .markdown blockquote {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 4px solid #9ec5ff;
+      color: #475467;
+      background: #f5f9ff;
+    }
+    .markdown table {
+      display: block;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .markdown code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #edf1f7;
+    }
+
+    .empty {
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed #c8d1df;
+      border-radius: var(--radius);
+      background: #fbfcfe;
+    }
+
+    .question {
+      margin-bottom: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .question h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .option {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin: 8px 0;
+      color: #344054;
+    }
+
+    .option input {
+      width: auto;
+      margin-top: 4px;
+    }
+
+    .timer {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .result-line {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: #f7f9fc;
+    }
+
+    .muted { color: var(--muted); }
+    .nowrap { white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hidden { display: none !important; }
+    .split-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .preview-pane {
+      min-height: 260px;
+      max-height: 560px;
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .table-wrap { overflow-x: auto; }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      max-width: 360px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #fff;
+      background: #1f2937;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 920px) {
+      .app-header { align-items: flex-start; flex-direction: column; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: sticky;
+        top: 95px;
+        z-index: 10;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .two-col, .three-col, .form-row, .form-row.three { grid-template-columns: 1fr; }
+      .module-list { max-height: none; }
+      .main { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">HR</div>
+      <div>
+        <h1 class="brand-title">招聘实习生学习与工作管理平台</h1>
+        <p class="brand-sub">单文件 · 本地存储 · 学习 / 考试 / 工作 / 复盘</p>
+      </div>
+    </div>
+    <div class="role-switch" aria-label="角色切换">
+      <button id="roleIntern" type="button" class="active">实习生</button>
+      <button id="roleAdmin" type="button">管理员</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="nav" class="sidebar"><button type="button" class="nav-btn active" data-nav="knowledge">知识库</button><button type="button" class="nav-btn " data-nav="exam">考试</button><button type="button" class="nav-btn " data-nav="work">工作记录</button><button type="button" class="nav-btn " data-nav="review">复盘</button></aside>
+    <main id="app" class="main"><div class="page-title"><div><h1>知识库</h1><p>按阶段阅读招聘实习资料，并手动更新学习状态。</p></div><div></div></div>
+        <div class="grid two-col">
+          <section class="card"><div class="card-body">
+            <h2 class="card-title">学习模块</h2>
+            <div class="module-list">
+              <button type="button" class="module-item active" data-module="m-nav">
+        <strong>00-学习导航</strong>
+        <span class="badge gray">未学</span>
+      </button><button type="button" class="module-item " data-module="m-industry">
+        <strong>01-行业与公司认知</strong>
+        <span class="badge gray">未学</span>
+      </button><button type="button" class="module-item " data-module="m-hr">
+        <strong>02-HR体系与职业认知</strong>
+        <span class="badge gray">未学</span>
+      </button><button type="button" class="module-item " data-module="m-process">
+        <strong>03-招聘全流程实操</strong>
+        <span class="badge gray">未学</span>
+      </button><button type="button" class="module-item " data-module="m-data">
+        <strong>04-招聘数据思维</strong>
+        <span class="badge gray">未学</span>
+      </button><button type="button" class="module-item " data-module="m-offer">
+        <strong>05-Offer与薪酬沟通</strong>
+        <span class="badge gray">未学</span>
+      </button>
+            </div>
+          </div></section>
+          <section class="card"><div class="card-body">
+            
+              <div class="split-actions">
+                <div>
+                  <h2 class="card-title">00-学习导航</h2>
+                  <span class="badge gray">未学</span>
+                </div>
+                <select id="statusSelect" style="max-width: 150px">
+                  <option selected="">未学</option><option>学中</option><option>已学</option>
+                </select>
+              </div>
+              <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+              <article class="markdown"><h1>00 · 学习导航</h1>
+<h2>学习目标</h2>
+<p>你需要把这套资料当成一条招聘实习生的成长路线，而不是一堆文件。学习顺序是：先理解公司和行业，再理解 HR 体系，随后进入招聘实操，最后用数据和 Offer 沟通能力提升招聘质量。</p>
+<h2>学习内容</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>主题</th>
+<th>必须掌握</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>行业与公司认知</td>
+<td>硬科技、通信模组、公司业务和候选人沟通口径</td>
+<td>能用 1 分钟介绍公司，并回答候选人“你们做什么”</td>
+</tr>
+<tr>
+<td>02</td>
+<td>HR 体系与职业认知</td>
+<td>HR 六大模块、三支柱、招聘在 HR 系统中的位置</td>
+<td>能说清招聘如何影响培训、绩效、薪酬和劳关</td>
+</tr>
+<tr>
+<td>03</td>
+<td>招聘全流程实操</td>
+<td>需求拆解、简历搜索、电话沟通、面试推进、Offer 前后动作</td>
+<td>能独立完成一次候选人推进记录</td>
+</tr>
+<tr>
+<td>04</td>
+<td>招聘数据思维</td>
+<td>招聘漏斗、核心指标、异常诊断、渠道效能</td>
+<td>能从一组漏斗数据判断问题卡点</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Offer 与薪酬沟通</td>
+<td>薪酬结构、竞对 Offer、谈判节奏、承诺锁定</td>
+<td>能写出一段有逻辑的薪酬沟通方案</td>
+</tr>
+</tbody></table>
+<h2>学习重点</h2>
+<ul>
+<li>不要只背概念，要把知识落到招聘动作：怎么筛简历、怎么打电话、怎么判断候选人、怎么记录风险。</li>
+<li>每学完一个模块，都要形成一个可交付成果：话术、判断表、数据复盘、候选人记录或沟通方案。</li>
+<li>考试不是考记忆，而是考你能否在真实招聘场景中做判断。</li>
+</ul>
+<h2>学习解析</h2>
+<p>这套资料的底层逻辑是“选、育、用、留”。招聘是入口，但入口质量会影响后面的培训成本、绩效表现、薪酬公平和劳动关系风险。实习生的价值不只是做执行，而是尽早建立系统视角：你每一次筛选和沟通，都是在替公司降低用错人的成本。</p>
+<h2>实操任务</h2>
+<ol>
+<li>给自己建立一张学习进度表，每个模块标记“未学/学中/已学”。</li>
+<li>每学完一个模块，在复盘区写一条 KPT。</li>
+<li>完成每个模块考试，目标分数不低于 80 分。</li>
+</ol>
+<h2>原始资料清单</h2>
+<ul>
+<li>00-学习导航/00-学习导航.md</li>
+</ul>
+</article>
+            
+          </div></section>
+        </div></main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_PREFIX = "recruit_";
+    const SEED_VERSION = "2026-08-course-v3-anonymized";
+    const EXAM_QUESTION_COUNT = 10;
+    const EXAM_MINUTES = 10;
+    const PASS_SCORE = 80;
+    const SENSITIVE_COMPANY_NAME = "\u5e7f\u548c\u901a";
+
+    const NAVS = {
+      intern: [
+        ["knowledge", "知识库"],
+        ["exam", "考试"],
+        ["work", "工作记录"],
+        ["review", "复盘"]
+      ],
+      admin: [
+        ["knowledgeAdmin", "知识库管理"],
+        ["questionAdmin", "题库管理"],
+        ["workAdmin", "工作记录"],
+        ["reviewAdmin", "复盘"]
+      ]
+    };
+
+    const seedModules = [
+      {
+        id: "m-nav",
+        title: "00-学习导航",
+        stage: "00",
+        content: `# 00 · 学习导航
+
+## 学习目标
+你需要把这套资料当成一条招聘实习生的成长路线，而不是一堆文件。学习顺序是：先理解公司和行业，再理解 HR 体系，随后进入招聘实操，最后用数据和 Offer 沟通能力提升招聘质量。
+
+## 学习内容
+| 阶段 | 主题 | 必须掌握 | 验收标准 |
+|---|---|---|---|
+| 01 | 行业与公司认知 | 硬科技、通信模组、公司业务和候选人沟通口径 | 能用 1 分钟介绍公司，并回答候选人“你们做什么” |
+| 02 | HR 体系与职业认知 | HR 六大模块、三支柱、招聘在 HR 系统中的位置 | 能说清招聘如何影响培训、绩效、薪酬和劳关 |
+| 03 | 招聘全流程实操 | 需求拆解、简历搜索、电话沟通、面试推进、Offer 前后动作 | 能独立完成一次候选人推进记录 |
+| 04 | 招聘数据思维 | 招聘漏斗、核心指标、异常诊断、渠道效能 | 能从一组漏斗数据判断问题卡点 |
+| 05 | Offer 与薪酬沟通 | 薪酬结构、竞对 Offer、谈判节奏、承诺锁定 | 能写出一段有逻辑的薪酬沟通方案 |
+
+## 学习重点
+- 不要只背概念，要把知识落到招聘动作：怎么筛简历、怎么打电话、怎么判断候选人、怎么记录风险。
+- 每学完一个模块，都要形成一个可交付成果：话术、判断表、数据复盘、候选人记录或沟通方案。
+- 考试不是考记忆，而是考你能否在真实招聘场景中做判断。
+
+## 学习解析
+这套资料的底层逻辑是“选、育、用、留”。招聘是入口，但入口质量会影响后面的培训成本、绩效表现、薪酬公平和劳动关系风险。实习生的价值不只是做执行，而是尽早建立系统视角：你每一次筛选和沟通，都是在替公司降低用错人的成本。
+
+## 实操任务
+1. 给自己建立一张学习进度表，每个模块标记“未学/学中/已学”。
+2. 每学完一个模块，在复盘区写一条 KPT。
+3. 完成每个模块考试，目标分数不低于 80 分。
+
+## 原始资料清单
+- 00-学习导航/00-学习导航.md`
+      },
+      {
+        id: "m-industry",
+        title: "01-行业与公司认知",
+        stage: "01",
+        content: `# 01 · 行业与公司认知
+
+## 学习目标
+学完本模块后，你要能向候选人讲清楚三件事：硬科技赛道为什么重要、通信模组是什么、本企业为什么值得候选人了解。
+
+## 学习内容
+### 1. 硬科技赛道怎么理解
+硬科技不是“概念很酷”，而是研发周期长、技术壁垒高、资金投入大、应用场景真实的产业。招聘时看硬科技公司，要看产品是否真实落地、客户是谁、技术壁垒在哪里、收入是否能支撑长期投入。
+
+### 2. 通信模组是什么
+通信模组可以理解为“让设备联网的核心部件”。智能 POS、车载设备、机器人、智能表计、FWA 路由器等设备要连接蜂窝网络或 Wi-Fi，都需要稳定的连接能力。候选人问“你们公司做什么”时，不能只说“做模组”，要能解释它连接了哪些真实场景。
+
+### 3. 公司的候选人沟通口径
+介绍公司时优先讲可信事实：成立时间、上市情况、营收规模、全球业务、核心产品、行业地位、研发和解决方案能力。不要堆太多数字，电话里控制在 1 分钟内，微信文字控制在 3-5 个亮点。
+
+### 4. 候选人背景如何和公司匹配
+技术、销售、产品、供应链候选人关注点不同。技术候选人更关心产品复杂度和技术栈；销售候选人更关心客户资源和市场空间；产品候选人更关心应用场景；供应链候选人更关心交付复杂度和全球化。
+
+## 学习重点
+- 硬科技判断：真产品、真客户、真收入、真技术壁垒。
+- 通信模组表达：不要讲成“零件”，要讲成“设备联网的连接底座”。
+- 公司介绍：电话精简、微信结构化、面试前材料权威。
+- 候选人沟通：根据对方岗位背景调整公司亮点。
+
+## 学习解析
+招聘实习生不需要成为通信专家，但必须能把复杂业务翻译成人话。候选人是否愿意继续聊，常常取决于前 60 秒是否建立信任。你的表达要同时满足“准确”和“有吸引力”：准确来自资料，吸引力来自和候选人关心点的连接。
+
+## 实操任务
+1. 写一版 60 秒公司介绍话术，要求包含不超过 5 个关键事实。
+2. 分别给研发岗和销售岗候选人写一版微信公司介绍。
+3. 选一个候选人过往公司，用“产品、客户、营收、行业位置”四个维度做快速背景判断。
+
+## 原始资料清单
+- 01-行业与公司认知/硬科技赛道知识概览--实习生版本.md
+- 01-行业与公司认知/通信模组是什么？.md
+- 01-行业与公司认知/公司知识概览--实习生版本.md
+- 01-行业与公司认知/公司简介_V1.0--招聘外发版本.md`
+      },
+      {
+        id: "m-hr",
+        title: "02-HR体系与职业认知",
+        stage: "02",
+        content: `# 02 · HR 体系与职业认知
+
+## 学习目标
+理解招聘不是孤立动作，而是 HR 系统的入口。你要能说清 HR 六大模块、三支柱，以及招聘结果如何影响培训、绩效、薪酬和劳动关系。
+
+## 学习内容
+### 1. HR 六大模块
+HR 的核心任务是让公司“有人可用、人能成长、人能发挥价值、人愿意留下”。六大模块分别是：人力资源规划、招聘与配置、培训与开发、绩效管理、薪酬福利、劳动关系。
+
+### 2. 招聘与其他模块的关系
+规划决定招什么、招多少、什么时候招；招聘质量决定新人后续培训压力和绩效基线；薪酬带宽影响 Offer 接受率；劳动关系决定 Offer、入职材料、竞业协议等合规边界。
+
+### 3. HR 三支柱
+COE 负责设计专业政策和工具，SSC 负责标准化事务交付，HRBP 负责把集团能力翻译到业务场景。招聘实习生虽然处在执行端，但要逐渐理解业务语言和 HR 语言之间的转换。
+
+### 4. 职业路径
+招聘可以走招聘专家、HRBP、薪酬福利、学习发展、组织发展等路径。招聘是很好的起点，因为它让你接触业务、人才市场、沟通影响和判断标准。
+
+## 学习重点
+- 六大模块不是六个孤岛，而是一个员工生命周期系统。
+- 招错人的成本会传导到培训、绩效、薪酬和劳关。
+- HRBP 的关键不是“懂 HR 术语”，而是能用业务语言解决组织和人才问题。
+- 实习期要建立专业信誉：准时交付、记录清楚、主动反馈。
+
+## 学习解析
+很多实习生会把招聘理解成“筛简历、打电话、约面试”。但真正的招聘价值在于提高人才决策质量。你筛掉一个不匹配的人，是在减少面试官时间浪费；你记录一个薪资风险，是在帮助 Offer 谈判；你发现候选人集中反馈薪资偏低，是在给 C&B 提供市场信号。
+
+## 实操任务
+1. 画一张“招聘如何影响 HR 其他模块”的关系图。
+2. 选一个岗位，写出它的上游规划问题和下游培训/绩效风险。
+3. 写一段你希望从招聘实习通向哪条 HR 职业路径，以及原因。
+
+## 原始资料清单
+- 02-HR体系与职业认知/实习生_HR六大模块全景认知手册.md
+- 02-HR体系与职业认知/HR专业知识全景图--实习生赋能版.md`
+      },
+      {
+        id: "m-process",
+        title: "03-招聘全流程实操",
+        stage: "03",
+        content: `# 03 · 招聘全流程实操
+
+## 学习目标
+掌握从需求拆解到候选人入职前维护的完整招聘动作，并能在每个节点做出基本判断。
+
+## 学习内容
+### 1. 需求拆解
+拿到岗位后，先问清岗位名称、职级、汇报对象、招聘原因、核心工作、短期目标、硬性要求和软性要求。新增岗更看重开拓和建 0 到 1，替换岗更看重快速上手和稳定。
+
+### 2. 简历搜索和初筛
+搜索不是乱搜关键词，而是围绕技术栈、项目经验、目标公司、行业背景和稳定性进行组合。看简历要重点看最近两段经历、业绩数字、项目复杂度、岗位匹配度和跳槽频率。
+
+### 3. 电话沟通和邀约
+电话开场先确认是否方便，再用精简公司介绍建立信任。岗位介绍不超过 3 句话，重点讲汇报关系、负责方向和候选人相关性。沟通中要同步判断意向、薪资、离职原因和沟通能力。
+
+### 4. 面试推进和反馈
+面试前提醒候选人，面试后 2 小时内推动面试官反馈。推荐候选人给业务时要结构化：基本信息、匹配点、风险点、薪资期望、建议动作。
+
+### 5. Offer 前后和合规
+Offer 前要确认薪资结构、期望、竞对机会、入职时间和竞业风险。面试阶段不要问疾病、婚育等不合规问题；涉及健康和背调要按公司流程处理。
+
+## 学习重点
+- 需求拆解决定后续搜索质量。
+- 电话沟通不是“通知面试”，而是一次初筛和意向判断。
+- 推荐候选人必须写判断，不要只转发简历。
+- 系统备注要包含沟通日期、关键信息、判断和下一步。
+- 合规边界要前置，尤其是竞业、薪酬信息、健康问题和隐私。
+
+## 学习解析
+招聘流程的核心不是“把人推得越多越好”，而是让每一步都减少不确定性。需求拆解减少岗位理解偏差，初筛减少无效面试，电话沟通减少意向和薪资风险，结构化反馈减少业务决策成本。
+
+## 实操任务
+1. 用一个真实岗位写一份需求拆解表。
+2. 找 3 份简历，用“推/不推/待定”给出判断和原因。
+3. 写一条候选人推荐给业务的结构化消息。
+4. 写一条候选人面试后系统备注。
+
+## 原始资料清单
+- 03-招聘全流程实操/03-recruiter指引手册V2.0--20251205.md
+- 03-招聘全流程实操/实习生招聘全流程实操工具包-20260318-V3.md
+- 03-招聘全流程实操/招聘实习生工作全流程案例--执行层重构版.md
+- 03-招聘全流程实操/招聘全流程话术手册.md
+- 03-招聘全流程实操/实习生_五大岗位知识工具包.md`
+      },
+      {
+        id: "m-data",
+        title: "04-招聘数据思维",
+        stage: "04",
+        content: `# 04 · 招聘数据思维
+
+## 学习目标
+学会用数据判断招聘健康度，不只汇报“做了多少”，还要能说明“问题在哪里、为什么、下一步怎么做”。
+
+## 学习内容
+### 1. 招聘漏斗
+完整漏斗包括简历收集、简历初筛、电话邀约、面试到场、面试通过、Offer 发放、Offer 接受、实际入职。每一层都有转化率，某一层异常就说明对应动作可能有问题。
+
+### 2. 核心指标
+效率指标看招聘快不快，如招聘周期、首次联系响应时间、面试安排速度。质量指标看招得好不好，如简历质量匹配率、面试官满意度、试用期通过率。转化指标看每一步是否顺畅，如邀约成功率、到场率、Offer 接受率。
+
+### 3. 异常诊断
+简历量不足可能是 JD 不吸引、渠道不准、薪资低或发布时间不合适。邀约率低可能是拨打时间、开场话术、岗位吸引力或候选人已有 Offer。到场率低通常和确认机制、面试间隔和候选人意向有关。
+
+### 4. 渠道效能
+不同渠道适合不同岗位。不要只看简历数量，还要看有效简历率、面试通过率、入职转化率和成本。渠道好不好，最终看是否能带来匹配的人。
+
+### 5. 周报表达
+好的周报不是罗列数字，而是“先结论、再数据、再原因、再动作”。问题要说清楚，机会也要说清楚。
+
+## 学习重点
+- 数据不是结果，是发现问题的起点。
+- 看漏斗要横向对比基准、纵向追踪趋势、再定位根因。
+- 单一指标容易误导，要结合岗位、渠道、周期和候选人质量一起看。
+- 汇报必须带动作建议，不要停留在“数据下降了”。
+
+## 学习解析
+招聘数据的价值在于让沟通从“感觉”变成“证据”。例如到场率低，不一定是候选人不靠谱，也可能是面试确认间隔太长；Offer 接受率低，不一定是候选人贪心，也可能是薪酬竞争力或岗位价值表达不足。
+
+## 实操任务
+1. 用 8 层漏斗记录一个岗位本周数据。
+2. 找出最低的一层转化率，写出 3 个可能原因。
+3. 写一段 3 分钟招聘周报：结论、数据、原因、动作。
+
+## 原始资料清单
+- 04-招聘数据思维/实习生_招聘数据思维模块.md`
+      },
+      {
+        id: "m-offer",
+        title: "05-Offer与薪酬沟通",
+        stage: "05",
+        content: `# 05 · Offer 与薪酬沟通
+
+## 学习目标
+掌握薪酬沟通的基本专业动作：拆结构、判意向、收集竞对信息、传递平台价值、锁定承诺。
+
+## 学习内容
+### 1. 薪酬结构拆解
+不要只比较月薪，要拆成年薪、几薪、试用期折扣、奖金、补贴、社保公积金和税后到手。候选人说“对方多 2000”，要先算完整方案差距。
+
+### 2. 意向判断
+薪酬谈判前先判断候选人意向排序。可以问：“如果不考虑薪酬因素，我们在您手上的机会里排第几？”强意向候选人和备选型候选人的投入策略不同。
+
+### 3. 竞对 Offer 信息
+了解对方完整方案：月薪、年薪、几薪、试用期、奖金、地点、岗位内容、平台稳定性。只有知道候选人的 BATNA，才知道公司是否需要让步、让到哪里。
+
+### 4. 价值传递
+不要只讲公司好，要把公司优势翻译成候选人的收益：项目体量、客户层级、行业经验、技术复杂度、平台稳定性、未来跳槽议价能力。
+
+### 5. 承诺锁定
+内部争取薪酬前，要先确认候选人的明确条件：“如果达到这个数字，您是否可以确定接受？”否则容易变成无效申请。
+
+## 学习重点
+- 先判断意向，再谈薪酬。
+- 先拆完整结构，再比较差距。
+- 先拿候选人口头承诺，再向内部争取资源。
+- 谈判中不要贬低竞对，要讲清自己的平台价值。
+- 结尾必须锁定下一步时间节点。
+
+## 学习解析
+Offer 沟通不是“报数字”，而是一次风险管理。HR 要同时管理候选人的期待、公司的薪酬边界和业务的用人紧迫度。好的薪酬沟通会让候选人感到被重视，也让公司避免为了不确定的人浪费资源。
+
+## 实操任务
+1. 写一张薪酬结构拆解表：现薪、期望、竞对 Offer、我方方案。
+2. 模拟候选人说“另一家公司月薪高 2000”，写出你的追问和回应。
+3. 写一段结尾话术，要求包含承诺锁定和反馈时间。
+
+## 原始资料清单
+- 05-Offer与薪酬沟通/薪酬沟通的话术及方法论介绍.md
+- 05-Offer与薪酬沟通/06-实习生Offer薪酬沟通话术手册.md
+- 05-Offer与薪酬沟通/薪酬绩效管理体系_招聘实习指南.md`
+      }
+    ];
+
+    const seedQuestions = [
+      q("nav-1", "m-nav", "多选", "为什么本平台的学习路径要先学行业和 HR 体系，再进入招聘实操？", ["先建立业务和系统视角，避免只会机械执行", "行业认知能提升候选人沟通可信度", "HR体系能帮助理解招聘动作的上下游影响", "因为考试只能按这个顺序出题"], ["A", "B", "C"], "学习顺序服务于能力建构：先知道公司与行业，再理解 HR 系统，最后做实操。", 10, "中等"),
+      q("nav-2", "m-nav", "判断", "只要能完成打电话和约面试，就已经达到招聘实习生的核心培养目标。", ["正确", "错误"], ["B"], "招聘实习生需要形成判断、记录、复盘和数据意识，不能只停留在动作完成。", 10, "中等"),
+      q("nav-3", "m-nav", "问答", "请用 3-5 句话说明你会如何安排自己第一周的学习和实操。", [], [], "参考答案：先完成行业与公司认知，形成 60 秒公司介绍；再学习 HR 六大模块，理解招聘上下游；随后旁听或模拟电话沟通，记录问题并做 KPT 复盘。", 20, "中高", "包含学习顺序 6 分；包含实操动作 6 分；包含复盘和验收 6 分；表达清晰 2 分。"),
+      q("nav-4", "m-nav", "单选", "以下哪项最能体现“考试考应用，不只考记忆”？", ["背出所有资料文件名", "能根据候选人场景选择合适沟通策略", "记住每个模块预计学习时长", "把所有题目答案抄到笔记里"], ["B"], "招聘能力的核心是场景判断和行动质量。", 10, "中等"),
+      q("nav-5", "m-nav", "多选", "每学完一个模块后，较合理的验收方式包括哪些？", ["完成一次模块考试", "写一条 KPT 复盘", "形成一个可交付成果", "只把状态改成已学"], ["A", "B", "C"], "学习状态只是记录，真正验收要看输出。", 10, "中等"),
+      q("nav-6", "m-nav", "判断", "学习导航模块的价值在于帮实习生把零散资料变成有阶段、有产出的成长路径。", ["正确", "错误"], ["A"], "导航模块强调路线、节奏和验收标准。", 10, "中等"),
+      q("nav-7", "m-nav", "单选", "如果一个实习生学习很快但没有工作记录和复盘，最大的管理风险是什么？", ["无法证明学习能转化为实操能力", "localStorage 会损坏", "题库无法新增", "管理员不能切换角色"], ["A"], "学习管理要看过程证据和能力输出。", 10, "中高"),
+      q("nav-8", "m-nav", "问答", "请设计一个模块学习后的交付物，说明它如何证明你真的学会了。", [], [], "参考答案：例如完成一版候选人电话开场和公司介绍话术，并在模拟电话中使用；证明点包括信息准确、表达精炼、能回应候选人关切。", 20, "中高", "交付物具体 6 分；能说明验证方式 6 分；能关联招聘场景 6 分；表达清晰 2 分。"),
+
+      q("ind-1", "m-industry", "单选", "候选人问“你们公司到底做什么”，以下哪个回答最专业？", ["我们是做通信模组和物联网无线通信解决方案的，帮助设备稳定联网，并覆盖智能汽车、FWA、智能零售等场景", "我们是硬科技公司，具体您看官网", "我们主要是上市公司，待遇还不错", "我们什么岗位都有，您先来面试"], ["A"], "专业回答要同时讲清产品、价值和场景。", 10, "中等"),
+      q("ind-2", "m-industry", "多选", "判断一家硬科技公司是否值得重点关注，可以看哪些维度？", ["产品是否真实落地", "客户和收入是否真实", "技术壁垒是否明确", "PPT 是否足够精美"], ["A", "B", "C"], "硬科技判断要回到产品、客户、收入和壁垒。", 10, "中高"),
+      q("ind-3", "m-industry", "判断", "通信模组可以简单理解为让设备联网的连接底座，但对候选人沟通时还要结合具体应用场景。", ["正确", "错误"], ["A"], "概念解释要加场景，候选人才容易理解业务价值。", 10, "中等"),
+      q("ind-4", "m-industry", "多选", "向技术候选人介绍本企业时，哪些信息更有吸引力？", ["产品复杂度和技术挑战", "客户和应用场景", "研发能力与平台资源", "只强调考勤制度"], ["A", "B", "C"], "技术候选人通常关注技术深度、业务场景和成长空间。", 10, "中等"),
+      q("ind-5", "m-industry", "单选", "电话公司介绍为什么不建议堆太多数字？", ["候选人短时间记不住，容易失去重点", "数字越少代表公司越小", "招聘电话不能说公司信息", "电话里只能讲岗位职责"], ["A"], "电话沟通要用少量高可信事实建立兴趣。", 10, "中等"),
+      q("ind-6", "m-industry", "判断", "对销售候选人和研发候选人，公司介绍可以完全相同，因为公司事实不会变。", ["正确", "错误"], ["B"], "事实不变，但表达重点要贴合候选人的岗位关注点。", 10, "中高"),
+      q("ind-7", "m-industry", "问答", "请写一段 60 秒公司介绍，要求包含公司业务、行业位置和候选人收益。", [], [], "参考答案：本企业是一家无线通信模组和物联网解决方案企业，产品帮助智能设备实现稳定连接，应用在车联网、FWA、智能零售等场景。公司具备成熟平台、客户资源和复杂项目资源，候选人加入后能接触真实硬科技场景并积累行业经验。", 20, "中高", "业务说清 6 分；行业/平台可信事实 5 分；候选人收益 5 分；表达简洁 4 分。"),
+      q("ind-8", "m-industry", "问答", "一个候选人来自消费电子行业，你会如何判断其背景是否适合本企业相关岗位？", [], [], "参考答案：先看岗位类型和可迁移能力，再看其是否接触过硬件、供应链、通信、IoT、B2B客户或复杂项目；同时判断其行业理解、项目规模、稳定性和对硬科技场景的兴趣。", 20, "高", "判断维度完整 8 分；能区分岗位差异 5 分；能说明风险 4 分；表达清晰 3 分。"),
+
+      q("hr-1", "m-hr", "单选", "HR 六大模块中，招聘最直接的上游输入来自哪个模块？", ["人力资源规划", "劳动关系", "绩效面谈", "员工活动"], ["A"], "规划决定 HC、岗位、数量和时间，是招聘的上游。", 10, "中等"),
+      q("hr-2", "m-hr", "多选", "招聘质量差可能向哪些模块传导问题？", ["培训成本增加", "绩效结果不达标", "薪酬支付和能力不匹配", "劳动关系风险上升"], ["A", "B", "C", "D"], "招错人会影响员工生命周期中的多个环节。", 10, "中高"),
+      q("hr-3", "m-hr", "判断", "HRBP 的核心价值之一，是把集团 HR 专业体系翻译到具体业务场景中。", ["正确", "错误"], ["A"], "HRBP 不只是执行制度，而是业务伙伴。", 10, "中等"),
+      q("hr-4", "m-hr", "单选", "COE 与 HRBP 的典型区别是什么？", ["COE 更偏政策工具设计，HRBP 更偏业务场景落地", "COE 只做考勤，HRBP 只做招聘", "二者完全相同", "HRBP 不需要 HR 专业知识"], ["A"], "COE 是专业方案研发，HRBP 是业务端应用和驱动。", 10, "中等"),
+      q("hr-5", "m-hr", "多选", "招聘实习生建立专业信誉的表现包括哪些？", ["准时交付", "记录清楚", "主动反馈风险", "遇到问题不记录也不同步"], ["A", "B", "C"], "实习期的职业信誉来自可靠交付和透明沟通。", 10, "中等"),
+      q("hr-6", "m-hr", "判断", "薪酬竞争力只影响 Offer 接受率，不会影响招聘前端的候选人沟通。", ["正确", "错误"], ["B"], "薪酬预期会影响候选人意向、渠道反馈和前端转化。", 10, "中高"),
+      q("hr-7", "m-hr", "问答", "请解释“招聘是 HR 系统入口”这句话，并举一个跨模块传导例子。", [], [], "参考答案：招聘决定进入组织的人才质量，后续培训、绩效、薪酬和劳关都受其影响。例：候选人能力不匹配会导致绩效不达标，触发培训补救，试用期淘汰还会带来劳关风险。", 20, "中高", "解释入口含义 6 分；跨模块链路 8 分；例子具体 4 分；表达清晰 2 分。"),
+      q("hr-8", "m-hr", "问答", "如果你想从招聘实习生走向 HRBP，需要补哪些能力？", [], [], "参考答案：需要补业务理解、六大模块综合知识、数据分析、沟通影响、组织问题诊断和向上反馈能力；招聘经验可作为理解业务和人才市场的起点。", 20, "中高", "能力项完整 8 分；能关联招聘基础 5 分；有成长路径 5 分；表达清晰 2 分。"),
+
+      q("pro-1", "m-process", "多选", "需求拆解阶段必须问清哪些信息？", ["招聘原因", "汇报对象和团队情况", "核心工作和短期目标", "候选人星座"], ["A", "B", "C"], "需求拆解要围绕岗位定位、目标、要求和组织环境。", 10, "中等"),
+      q("pro-2", "m-process", "单选", "新增岗和替换岗的判断重点有什么不同？", ["新增岗更看重开拓和建 0 到 1，替换岗更看重快速上手和稳定", "两者完全一样", "新增岗不用问职责", "替换岗不用看能力"], ["A"], "招聘原因会改变候选人评估重点。", 10, "中高"),
+      q("pro-3", "m-process", "判断", "电话沟通的第一步应该是确认候选人是否方便接听，而不是直接长篇介绍公司。", ["正确", "错误"], ["A"], "尊重候选人时间是候选人体验和专业度的起点。", 10, "中等"),
+      q("pro-4", "m-process", "多选", "推荐候选人给业务时，结构化信息应包括哪些？", ["匹配点", "风险点", "薪资期望", "建议下一步动作"], ["A", "B", "C", "D"], "业务需要的是判断，不只是简历转发。", 10, "中高"),
+      q("pro-5", "m-process", "单选", "看简历“黄金 3 秒”更应该优先看什么？", ["最近两段经历、业绩数字、项目匹配和稳定性", "头像是否正式", "简历颜色是否漂亮", "是否写了兴趣爱好"], ["A"], "初筛要快速抓住岗位匹配和职业稳定性证据。", 10, "中等"),
+      q("pro-6", "m-process", "判断", "系统备注只要写“已沟通，感觉还行”即可。", ["正确", "错误"], ["B"], "备注要包含日期、关键信息、判断和下一步。", 10, "中等"),
+      q("pro-7", "m-process", "问答", "请写一条候选人电话沟通后的系统备注，包含关键信息、判断和下一步。", [], [], "参考答案：2026-08-02 电话沟通。候选人目前在 XX 公司做 5G 模组相关项目，关注平台稳定和技术深度；现薪 25k*14，期望 28k*14，可接受苏州；沟通表达清晰，项目细节能展开。判断：建议推进业务面试。下一步：今晚发 JD 和公司资料，明天确认面试时间。", 20, "中高", "关键信息 6 分；判断明确 6 分；下一步具体 5 分；表达规范 3 分。"),
+      q("pro-8", "m-process", "问答", "候选人简历写“主导某项目”，你会如何追问判断是否真实主导？", [], [], "参考答案：追问项目背景、团队规模、本人具体职责、关键决策、遇到的难点、结果指标和复盘；重点区分“参与、负责、主导”，如果回答持续使用“我们”且说不出个人贡献，需要标记风险。", 20, "高", "追问维度 8 分；能区分角色 5 分；能识别风险 5 分；表达清晰 2 分。"),
+
+      q("data-1", "m-data", "单选", "招聘漏斗中“电话邀约成功数 / 实际拨打电话数”对应哪个指标？", ["电话邀约成功率", "简历质量率", "Offer接受率", "入职率"], ["A"], "该指标用于判断电话沟通和岗位吸引力。", 10, "中等"),
+      q("data-2", "m-data", "多选", "Offer 接受率低可能由哪些原因导致？", ["薪酬低于市场", "发放太慢", "候选人体验差", "竞对 Offer 更强"], ["A", "B", "C", "D"], "Offer 接受率是薪酬、流程、体验和竞对综合影响的结果。", 10, "中高"),
+      q("data-3", "m-data", "判断", "渠道好坏不能只看简历数量，还要看有效简历、面试通过和入职转化。", ["正确", "错误"], ["A"], "渠道效能要看质量和转化，不只看数量。", 10, "中等"),
+      q("data-4", "m-data", "单选", "一份好的招聘周报最合理的表达顺序是？", ["结论-数据-原因-动作", "动作-闲聊-截图-文件名", "只列数字", "只说感觉"], ["A"], "管理汇报要先给结论，再用数据支撑并提出行动。", 10, "中等"),
+      q("data-5", "m-data", "多选", "面试到场率持续偏低，可能需要排查哪些动作？", ["面试前确认机制", "面试间隔是否太长", "候选人意向是否真实", "是否提前提供清晰指引"], ["A", "B", "C", "D"], "到场率和确认节奏、意向管理、体验都有关系。", 10, "中高"),
+      q("data-6", "m-data", "判断", "某一层转化率异常时，应直接归因于实习生不努力。", ["正确", "错误"], ["B"], "数据异常要先诊断流程、渠道、岗位、话术和市场因素。", 10, "中等"),
+      q("data-7", "m-data", "问答", "某岗位本周简历 100 份，初筛通过 12 份，电话邀约成功 3 人。请判断可能问题并给出下一步动作。", [], [], "参考答案：初筛通过率 12%，可能是渠道不准、JD 吸引力弱或标准过严；邀约成功 25%，可能是话术、拨打时间、薪资或岗位吸引力问题。下一步应复盘关键词和渠道、校准最低过线标准、测试电话话术和拨打时段。", 20, "高", "计算/识别卡点 6 分；原因分析 7 分；动作具体 5 分；表达清晰 2 分。"),
+      q("data-8", "m-data", "问答", "请写一段 3 分钟招聘周报的核心结构。", [], [], "参考答案：先说结论：本周岗位进展卡在电话邀约和到场。再给数据：简历量、初筛率、邀约率、到场率。然后分析原因：渠道候选人匹配低、拨打时间集中、面试确认间隔长。最后给动作：调整关键词、增加目标公司、测试两个拨打时段、建立 24h+2h 确认机制。", 20, "中高", "结构完整 6 分；数据意识 5 分；原因分析 5 分；动作明确 4 分。"),
+
+      q("off-1", "m-offer", "单选", "候选人说“另一家公司月薪高 2000”，HR 首先应该做什么？", ["了解对方完整薪酬结构和其他条件", "立刻承诺加薪", "说对方公司不好", "结束沟通"], ["A"], "薪酬比较要先拆完整结构，不能只看月薪。", 10, "中高"),
+      q("off-2", "m-offer", "多选", "完整薪酬对比应关注哪些信息？", ["月薪和年薪", "几薪和奖金", "试用期折扣", "补贴福利和税后到手"], ["A", "B", "C", "D"], "Offer 谈判需要完整 TCC 视角。", 10, "中等"),
+      q("off-3", "m-offer", "判断", "内部争取薪酬调整前，最好先获得候选人的明确接受条件和口头承诺。", ["正确", "错误"], ["A"], "先锁定候选人承诺，再争取内部资源，避免无效申请。", 10, "中高"),
+      q("off-4", "m-offer", "单选", "“如果我们达到这个数字，您是否可以确定接受？”属于哪类推进方式？", ["假设成交/承诺锁定", "背调通知", "劳动合同签署", "绩效面谈"], ["A"], "这是谈判中的承诺锁定动作。", 10, "中等"),
+      q("off-5", "m-offer", "多选", "向候选人传递平台价值时，哪些表达更有效？", ["项目体量和客户层级", "行业经验和未来议价能力", "平台稳定性和成长空间", "贬低所有竞争对手"], ["A", "B", "C"], "价值传递要转化为候选人的个人收益，不要攻击竞对。", 10, "中等"),
+      q("off-6", "m-offer", "判断", "BATNA 信息越清楚，HR 越能判断谈判边界和让步必要性。", ["正确", "错误"], ["A"], "竞对 Offer 是候选人的替代方案，影响谈判强度。", 10, "中高"),
+      q("off-7", "m-offer", "问答", "请写出候选人期望薪资高于预算时，你的沟通步骤。", [], [], "参考答案：先确认意向排序；再拆解候选人现薪、期望和竞对完整方案；说明公司定薪逻辑和薪酬结构；传递平台和成长价值；确认候选人真实底线；若需要内部争取，先锁定其接受条件和反馈时间。", 20, "高", "步骤完整 8 分；薪酬结构意识 4 分；价值传递 4 分；承诺锁定 4 分。"),
+      q("off-8", "m-offer", "问答", "请模拟候选人有竞对 Offer 时的一段追问话术。", [], [], "参考答案：我理解您会综合比较。为了不只看月薪数字，方便了解一下对方完整方案吗？比如月薪、几薪、试用期是否打折、奖金福利、岗位方向和入职时间。我这边也好帮您做真实对比，看看差距到底在哪里。", 20, "中高", "语气专业 4 分；问题完整 8 分；体现综合比较 5 分；不贬低竞对 3 分。")
+    ];
+
+    function q(id, moduleId, type, stem, options, answer, analysis, points = 10, difficulty = "中等", rubric = "") {
+      return { id, moduleId, type, stem, options, answer, analysis, points, difficulty, rubric };
+    }
+
+    const KEYS = {
+      role: STORAGE_PREFIX + "role",
+      activeNav: STORAGE_PREFIX + "active_nav",
+      modules: STORAGE_PREFIX + "modules",
+      questions: STORAGE_PREFIX + "questions",
+      examRecords: STORAGE_PREFIX + "exam_records",
+      workLogs: STORAGE_PREFIX + "work_logs",
+      reviews: STORAGE_PREFIX + "reviews",
+      learningStatus: STORAGE_PREFIX + "learning_status",
+      internName: STORAGE_PREFIX + "intern_name",
+      seedVersion: STORAGE_PREFIX + "seed_version"
+    };
+
+    let role = localStorage.getItem(KEYS.role) || "intern";
+    let activeNav = localStorage.getItem(KEYS.activeNav) || "knowledge";
+    let selectedModuleId = "";
+    let examState = null;
+    let examTimer = null;
+
+    initStore();
+    renderShell();
+
+    function initStore() {
+      const hadModules = !!localStorage.getItem(KEYS.modules);
+      const hadQuestions = !!localStorage.getItem(KEYS.questions);
+      if (!hadModules) save(KEYS.modules, seedModules);
+      if (!hadQuestions) {
+        save(KEYS.questions, seedQuestions);
+      }
+      if (shouldAutoUpgradeSeed()) {
+        save(KEYS.modules, seedModules);
+        save(KEYS.questions, seedQuestions);
+        localStorage.setItem(KEYS.seedVersion, SEED_VERSION);
+        console.info("已检测到旧版示例知识库，自动升级为新版课程内容与题库。");
+      }
+      if (!hadModules || !hadQuestions) localStorage.setItem(KEYS.seedVersion, SEED_VERSION);
+      if (!localStorage.getItem(KEYS.examRecords)) save(KEYS.examRecords, []);
+      if (!localStorage.getItem(KEYS.workLogs)) save(KEYS.workLogs, []);
+      if (!localStorage.getItem(KEYS.reviews)) save(KEYS.reviews, []);
+      if (!localStorage.getItem(KEYS.learningStatus)) save(KEYS.learningStatus, {});
+      if (!localStorage.getItem(KEYS.internName)) localStorage.setItem(KEYS.internName, "实习生");
+    }
+
+    function shouldAutoUpgradeSeed() {
+      if (localStorage.getItem(KEYS.seedVersion) === SEED_VERSION) return false;
+      const modules = load(KEYS.modules, []);
+      const questions = load(KEYS.questions, []);
+      const oldModule = modules.find(item => item.id === "m-hr");
+      const hasOldCourseShape = oldModule?.content?.includes("## 当前资料清单") && oldModule?.content?.includes("## 学习产出");
+      const hasPlaceholderQuestions = questions.some(item => String(item.stem || "").includes("占位题"));
+      const hasSensitiveCompanyName = modules.some(item => String(item.content || "").includes(SENSITIVE_COMPANY_NAME)) || questions.some(item => [item.stem, item.analysis, item.rubric].some(value => String(value || "").includes(SENSITIVE_COMPANY_NAME)));
+      const usesOriginalSeedIds = ["m-nav", "m-industry", "m-hr", "m-process", "m-data", "m-offer"].every(id => modules.some(item => item.id === id));
+      return usesOriginalSeedIds && (hasOldCourseShape || hasPlaceholderQuestions || hasSensitiveCompanyName);
+    }
+
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch (err) { return fallback; }
+    }
+
+    function save(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function uid(prefix) {
+      return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+    }
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function markedHtml(markdown) {
+      if (typeof marked !== "undefined" && marked.parse) return marked.parse(markdown || "");
+      return `<pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(markdown || "")}</pre>`;
+    }
+
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function renderShell() {
+      document.getElementById("roleIntern").classList.toggle("active", role === "intern");
+      document.getElementById("roleAdmin").classList.toggle("active", role === "admin");
+      document.getElementById("roleIntern").onclick = () => switchRole("intern");
+      document.getElementById("roleAdmin").onclick = () => switchRole("admin");
+
+      const allowed = NAVS[role].map(([id]) => id);
+      if (!allowed.includes(activeNav)) activeNav = role === "intern" ? "knowledge" : "knowledgeAdmin";
+
+      document.getElementById("nav").innerHTML = NAVS[role].map(([id, label]) =>
+        `<button type="button" class="nav-btn ${activeNav === id ? "active" : ""}" data-nav="${id}">${label}</button>`
+      ).join("");
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.onclick = () => {
+          activeNav = btn.dataset.nav;
+          localStorage.setItem(KEYS.activeNav, activeNav);
+          stopExamTimer();
+          renderShell();
+        };
+      });
+      renderPage();
+    }
+
+    function switchRole(nextRole) {
+      role = nextRole;
+      activeNav = nextRole === "intern" ? "knowledge" : "knowledgeAdmin";
+      localStorage.setItem(KEYS.role, role);
+      localStorage.setItem(KEYS.activeNav, activeNav);
+      stopExamTimer();
+      renderShell();
+    }
+
+    function renderPage() {
+      const routes = {
+        knowledge: renderKnowledge,
+        exam: renderExam,
+        work: renderWork,
+        review: renderReview,
+        knowledgeAdmin: renderKnowledgeAdmin,
+        questionAdmin: renderQuestionAdmin,
+        workAdmin: renderWorkAdmin,
+        reviewAdmin: renderReviewAdmin
+      };
+      routes[activeNav]();
+    }
+
+    function pageHeader(title, desc, right = "") {
+      return `<div class="page-title"><div><h1>${title}</h1><p>${desc}</p></div><div>${right}</div></div>`;
+    }
+
+    function getModules() { return load(KEYS.modules, []); }
+    function getQuestions() {
+      return load(KEYS.questions, []).map(item => ({
+        points: 10,
+        difficulty: "中等",
+        rubric: "",
+        options: [],
+        answer: [],
+        ...item
+      }));
+    }
+
+    function renderKnowledge() {
+      const modules = getModules();
+      const statusMap = load(KEYS.learningStatus, {});
+      selectedModuleId = selectedModuleId || modules[0]?.id || "";
+      const current = modules.find(m => m.id === selectedModuleId) || modules[0];
+      if (current) selectedModuleId = current.id;
+
+      document.getElementById("app").innerHTML = pageHeader("知识库", "按阶段阅读招聘实习资料，并手动更新学习状态。") + `
+        <div class="grid two-col">
+          <section class="card"><div class="card-body">
+            <h2 class="card-title">学习模块</h2>
+            <div class="module-list">
+              ${modules.map(m => moduleItem(m, statusMap[m.id], current?.id === m.id)).join("")}
+            </div>
+          </div></section>
+          <section class="card"><div class="card-body">
+            ${current ? `
+              <div class="split-actions">
+                <div>
+                  <h2 class="card-title">${esc(current.title)}</h2>
+                  <span class="${statusClass(statusMap[current.id])}">${statusMap[current.id] || "未学"}</span>
+                </div>
+                <select id="statusSelect" style="max-width: 150px">
+                  ${["未学", "学中", "已学"].map(s => `<option ${s === (statusMap[current.id] || "未学") ? "selected" : ""}>${s}</option>`).join("")}
+                </select>
+              </div>
+              <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+              <article class="markdown">${markedHtml(current.content)}</article>
+            ` : `<div class="empty">暂无知识库内容</div>`}
+          </div></section>
+        </div>`;
+
+      document.querySelectorAll("[data-module]").forEach(btn => {
+        btn.onclick = () => {
+          selectedModuleId = btn.dataset.module;
+          renderKnowledge();
+        };
+      });
+      const statusSelect = document.getElementById("statusSelect");
+      if (statusSelect && current) {
+        statusSelect.onchange = () => {
+          const map = load(KEYS.learningStatus, {});
+          map[current.id] = statusSelect.value;
+          save(KEYS.learningStatus, map);
+          toast("学习状态已保存");
+          renderKnowledge();
+        };
+      }
+    }
+
+    function moduleItem(m, status, isActive) {
+      return `<button type="button" class="module-item ${isActive ? "active" : ""}" data-module="${m.id}">
+        <strong>${esc(m.title)}</strong>
+        <span class="${statusClass(status)}">${status || "未学"}</span>
+      </button>`;
+    }
+
+    function statusClass(status) {
+      if (status === "已学") return "badge green";
+      if (status === "学中") return "badge amber";
+      return "badge gray";
+    }
+
+    function renderExam() {
+      const modules = getModules();
+      const records = load(KEYS.examRecords, []);
+      document.getElementById("app").innerHTML = pageHeader("考试", `默认随机抽 ${EXAM_QUESTION_COUNT} 题，限时 ${EXAM_MINUTES} 分钟。满分 100 分，${PASS_SCORE} 分及格；问答题提交后按参考答案自评。`) + `
+        <section class="card"><div class="card-body">
+          <div class="toolbar">
+            <select id="examModule" style="max-width: 360px">
+              ${modules.map(m => `<option value="${m.id}">${esc(m.title)}</option>`).join("")}
+            </select>
+            <button type="button" id="startExam">开始考试</button>
+            <span id="examTimer" class="timer hidden"></span>
+          </div>
+          <div id="examArea" class="grid"></div>
+        </div></section>
+        <section class="card" style="margin-top:16px"><div class="card-body">
+          <h2 class="card-title">我的考试记录</h2>
+          ${examRecordsTable(records)}
+        </div></section>`;
+
+      document.getElementById("startExam").onclick = startExam;
+    }
+
+    function startExam() {
+      const moduleId = document.getElementById("examModule").value;
+      const pool = getQuestions().filter(item => item.moduleId === moduleId);
+      if (!pool.length) {
+        toast("该模块暂无题目，请管理员先维护题库");
+        return;
+      }
+      const picked = shuffle(pool).slice(0, Math.min(EXAM_QUESTION_COUNT, pool.length));
+      examState = {
+        moduleId,
+        questions: picked,
+        answers: {},
+        result: null,
+        startedAt: new Date().toISOString(),
+        deadline: Date.now() + EXAM_MINUTES * 60 * 1000
+      };
+      renderExamPaper();
+      tickExamTimer();
+      examTimer = setInterval(tickExamTimer, 1000);
+    }
+
+    function shuffle(list) {
+      return [...list].sort(() => Math.random() - 0.5);
+    }
+
+    function tickExamTimer() {
+      if (!examState) return;
+      const left = Math.max(0, examState.deadline - Date.now());
+      const min = Math.floor(left / 60000);
+      const sec = Math.floor((left % 60000) / 1000);
+      const el = document.getElementById("examTimer");
+      if (el) {
+        el.classList.remove("hidden");
+        el.textContent = `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+      }
+      if (left <= 0) submitExam(true);
+    }
+
+    function stopExamTimer() {
+      clearInterval(examTimer);
+      examTimer = null;
+      examState = null;
+    }
+
+    function renderExamPaper(result = null) {
+      const area = document.getElementById("examArea");
+      if (!examState || !area) return;
+      area.innerHTML = `
+        ${examState.questions.map((item, index) => renderQuestion(item, index, result)).join("")}
+        ${result ? `
+          <div class="result-line">
+            <strong>${result.finalized ? "最终得分" : "客观题已判分"}：${result.score} / 100</strong>
+            <span class="${result.passed ? "badge green" : "badge amber"}">${result.finalized ? (result.passed ? "已及格" : "未及格") : "待问答自评"}</span>
+            <span class="muted">客观题 ${result.objectiveEarned}/${result.objectiveTotal} 分，问答题 ${result.essayEarned}/${result.essayTotal} 分。</span>
+          </div>
+          ${result.needsEssayScoring ? `<button type="button" id="finalizeExam">保存问答自评并生成最终成绩</button>` : ""}
+        ` : `<button type="button" id="submitExam">提交试卷</button>`}
+      `;
+      if (!result) {
+        area.querySelectorAll("input[data-qid]").forEach(input => {
+          input.onchange = () => collectAnswer(input);
+        });
+        document.getElementById("submitExam").onclick = () => submitExam(false);
+      } else if (result.needsEssayScoring) {
+        document.getElementById("finalizeExam").onclick = finalizeEssayScoring;
+      }
+    }
+
+    function renderQuestion(item, index, result) {
+      const isEssay = item.type === "问答";
+      const isMulti = item.type === "多选";
+      const type = isMulti ? "checkbox" : "radio";
+      const resultItem = result?.details?.find(d => d.id === item.id);
+      return `<div class="question">
+        <h3>${index + 1}. [${esc(item.type)} · ${esc(item.difficulty || "中等")} · ${Number(item.points || 10)}分] ${esc(item.stem)}</h3>
+        ${isEssay ? `
+          <textarea data-essay="${item.id}" ${result ? "disabled" : ""} placeholder="请结合学习内容和真实招聘场景作答">${esc(resultItem?.userAnswerText || "")}</textarea>
+        ` : item.options.map((opt, optIndex) => {
+          const code = String.fromCharCode(65 + optIndex);
+          const checked = resultItem?.userAnswer?.includes(code) ? "checked" : "";
+          return `<label class="option">
+            <input type="${type}" name="q_${item.id}" data-qid="${item.id}" value="${code}" ${checked} ${result ? "disabled" : ""}>
+            <span>${code}. ${esc(opt)}</span>
+          </label>`;
+        }).join("")}
+        ${resultItem ? `<div class="result-line">
+          <strong>${isEssay ? "问答题自评" : (resultItem.isCorrect ? "回答正确" : "回答错误")}</strong>
+          ${isEssay ? `
+            <div>参考答案：${esc(item.analysis || "暂无参考答案")}</div>
+            <div class="muted">评分要点：${esc(item.rubric || "请按答案完整度、场景贴合度和表达清晰度自评。")}</div>
+            <label style="margin-top:10px">自评分（0-${Number(item.points || 10)}）</label>
+            <input class="essay-score" data-score-qid="${item.id}" type="number" min="0" max="${Number(item.points || 10)}" step="1" value="${Number(resultItem.selfScore || 0)}" ${result.finalized ? "disabled" : ""}>
+          ` : `
+            <div>正确答案：${resultItem.answer.join(", ")}</div>
+            <div>你的答案：${resultItem.userAnswer.length ? resultItem.userAnswer.join(", ") : "未作答"}</div>
+            <div class="muted">解析：${esc(item.analysis || "暂无解析")}</div>
+          `}
+        </div>` : ""}
+      </div>`;
+    }
+
+    function collectAnswer(input) {
+      const qid = input.dataset.qid;
+      const question = examState.questions.find(item => item.id === qid);
+      const checked = [...document.querySelectorAll(`input[name="q_${qid}"]:checked`)].map(el => el.value);
+      examState.answers[qid] = question.type === "多选" ? checked : checked.slice(0, 1);
+    }
+
+    function submitExam(autoSubmit) {
+      if (!examState) return;
+      document.querySelectorAll("input[data-qid]").forEach(input => collectAnswer(input));
+      document.querySelectorAll("textarea[data-essay]").forEach(textarea => {
+        examState.answers[textarea.dataset.essay] = textarea.value.trim();
+      });
+      const details = examState.questions.map(item => {
+        const points = Number(item.points || 10);
+        if (item.type === "问答") {
+          return { id: item.id, stem: item.stem, type: item.type, points, userAnswerText: examState.answers[item.id] || "", selfScore: 0, earned: 0, answer: [], isCorrect: false, analysis: item.analysis, rubric: item.rubric };
+        }
+        const userAnswer = (examState.answers[item.id] || []).sort();
+        const answer = [...(item.answer || [])].sort();
+        const isCorrect = userAnswer.join("|") === answer.join("|");
+        return { id: item.id, stem: item.stem, type: item.type, points, userAnswer, answer, isCorrect, earned: isCorrect ? points : 0, analysis: item.analysis };
+      });
+      const hasEssay = details.some(item => item.type === "问答");
+      const result = buildExamResult(details, autoSubmit, !hasEssay);
+      examState.result = result;
+      clearInterval(examTimer);
+      examTimer = null;
+      renderExamPaper(result);
+      if (!result.needsEssayScoring) saveExamRecord(result);
+      toast(result.needsEssayScoring ? (autoSubmit ? "时间到，已自动交卷，请完成问答题自评" : "试卷已提交，请完成问答题自评") : "试卷已提交，成绩已保存");
+    }
+
+    function buildExamResult(details, autoSubmit, finalized) {
+      const objective = details.filter(d => d.type !== "问答");
+      const essays = details.filter(d => d.type === "问答");
+      const objectiveEarned = objective.reduce((sum, item) => sum + Number(item.earned || 0), 0);
+      const objectiveTotal = objective.reduce((sum, item) => sum + Number(item.points || 0), 0);
+      const essayEarned = essays.reduce((sum, item) => sum + Number(item.selfScore || 0), 0);
+      const essayTotal = essays.reduce((sum, item) => sum + Number(item.points || 0), 0);
+      const rawTotal = objectiveTotal + essayTotal;
+      const rawEarned = objectiveEarned + essayEarned;
+      const score = rawTotal ? Math.round(rawEarned / rawTotal * 100) : 0;
+      const correctCount = objective.filter(d => d.isCorrect).length;
+      const totalCount = details.length;
+      return {
+        score,
+        total: 100,
+        passed: finalized && score >= PASS_SCORE,
+        objectiveEarned,
+        objectiveTotal,
+        essayEarned,
+        essayTotal,
+        correctCount,
+        totalCount,
+        details,
+        autoSubmit,
+        finalized,
+        needsEssayScoring: essays.length > 0 && !finalized
+      };
+    }
+
+    function finalizeEssayScoring() {
+      if (!examState?.result) return;
+      const details = examState.result.details.map(item => {
+        if (item.type !== "问答") return item;
+        const input = document.querySelector(`[data-score-qid="${item.id}"]`);
+        const max = Number(item.points || 0);
+        const selfScore = Math.max(0, Math.min(max, Number(input?.value || 0)));
+        return { ...item, selfScore, earned: selfScore };
+      });
+      const result = buildExamResult(details, examState.result.autoSubmit, true);
+      examState.result = result;
+      renderExamPaper(result);
+      saveExamRecord(result);
+      toast(result.passed ? "最终成绩已保存，考试及格" : "最终成绩已保存，未达到 80 分");
+    }
+
+    function saveExamRecord(result) {
+      const modules = getModules();
+      const record = {
+        id: uid("exam"),
+        moduleId: examState.moduleId,
+        moduleTitle: modules.find(m => m.id === examState.moduleId)?.title || "未知模块",
+        internName: localStorage.getItem(KEYS.internName) || "实习生",
+        score: result.score,
+        passed: result.passed,
+        correctCount: result.correctCount,
+        totalCount: result.totalCount,
+        objectiveEarned: result.objectiveEarned,
+        objectiveTotal: result.objectiveTotal,
+        essayEarned: result.essayEarned,
+        essayTotal: result.essayTotal,
+        details: result.details,
+        startedAt: examState.startedAt,
+        submittedAt: new Date().toISOString(),
+        autoSubmit: result.autoSubmit
+      };
+      const records = load(KEYS.examRecords, []);
+      records.unshift(record);
+      save(KEYS.examRecords, records);
+    }
+
+    function renderWork() {
+      const logs = load(KEYS.workLogs, []);
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("app").innerHTML = pageHeader("工作记录", "记录每天招聘实操内容和投入时间。") + `
+        <section class="card"><div class="card-body">
+          <div class="form-row three">
+            <div><label>姓名</label><input id="workName" value="${esc(localStorage.getItem(KEYS.internName) || "实习生")}"></div>
+            <div><label>日期</label><input id="workDate" type="date" value="${today}"></div>
+            <div><label>小时数</label><input id="workHours" type="number" min="0" step="0.5" placeholder="例如 6.5"></div>
+          </div>
+          <label>工作内容</label>
+          <textarea id="workContent" placeholder="例如：筛选简历、电话邀约、更新候选人状态、复盘沟通问题"></textarea>
+          <div class="toolbar" style="margin-top:12px"><button type="button" id="saveWork">提交记录</button></div>
+        </div></section>
+        <section class="card" style="margin-top:16px"><div class="card-body">
+          <h2 class="card-title">历史记录</h2>
+          ${workTable(logs)}
+        </div></section>`;
+      document.getElementById("saveWork").onclick = saveWork;
+    }
+
+    function saveWork() {
+      const internName = document.getElementById("workName").value.trim() || "实习生";
+      const date = document.getElementById("workDate").value;
+      const hours = Number(document.getElementById("workHours").value);
+      const content = document.getElementById("workContent").value.trim();
+      if (!date || !content || !hours) {
+        toast("请填写日期、工作内容和小时数");
+        return;
+      }
+      localStorage.setItem(KEYS.internName, internName);
+      const logs = load(KEYS.workLogs, []);
+      logs.unshift({ id: uid("work"), internName, date, hours, content, createdAt: new Date().toISOString() });
+      save(KEYS.workLogs, sortByDate(logs));
+      toast("工作记录已保存");
+      renderWork();
+    }
+
+    function renderReview() {
+      const reviews = load(KEYS.reviews, []);
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("app").innerHTML = pageHeader("复盘", "使用 KPT 模板沉淀学习和招聘实操经验。") + `
+        <section class="card"><div class="card-body">
+          <div class="form-row">
+            <div><label>姓名</label><input id="reviewName" value="${esc(localStorage.getItem(KEYS.internName) || "实习生")}"></div>
+            <div><label>日期</label><input id="reviewDate" type="date" value="${today}"></div>
+          </div>
+          <div class="form-row">
+            <div><label>Keep（做得好）</label><textarea id="keep"></textarea></div>
+            <div><label>Problem（问题）</label><textarea id="problem"></textarea></div>
+          </div>
+          <div class="form-row">
+            <div><label>Try（下一步）</label><textarea id="tryText"></textarea></div>
+            <div><label>总结</label><textarea id="summary"></textarea></div>
+          </div>
+          <button type="button" id="saveReview">提交复盘</button>
+        </div></section>
+        <section class="card" style="margin-top:16px"><div class="card-body">
+          <h2 class="card-title">历史复盘</h2>
+          ${reviewTable(reviews)}
+        </div></section>`;
+      document.getElementById("saveReview").onclick = saveReview;
+    }
+
+    function saveReview() {
+      const internName = document.getElementById("reviewName").value.trim() || "实习生";
+      const date = document.getElementById("reviewDate").value;
+      const keep = document.getElementById("keep").value.trim();
+      const problem = document.getElementById("problem").value.trim();
+      const tryText = document.getElementById("tryText").value.trim();
+      const summary = document.getElementById("summary").value.trim();
+      if (!date || (!keep && !problem && !tryText && !summary)) {
+        toast("请至少填写一项复盘内容");
+        return;
+      }
+      localStorage.setItem(KEYS.internName, internName);
+      const reviews = load(KEYS.reviews, []);
+      reviews.unshift({ id: uid("review"), internName, date, keep, problem, tryText, summary, createdAt: new Date().toISOString() });
+      save(KEYS.reviews, sortByDate(reviews));
+      toast("复盘已保存");
+      renderReview();
+    }
+
+    function renderKnowledgeAdmin() {
+      const modules = getModules();
+      const selected = selectedModuleId && modules.find(m => m.id === selectedModuleId) ? selectedModuleId : modules[0]?.id || "";
+      selectedModuleId = selected;
+      const current = modules.find(m => m.id === selectedModuleId);
+      const needsSeedUpdate = localStorage.getItem(KEYS.seedVersion) !== SEED_VERSION;
+      const adminActions = `<div class="actions">${needsSeedUpdate ? `<button type="button" id="updateSeed">更新示例课程</button>` : ""}<button type="button" class="danger" id="resetData">重置为示例数据</button></div>`;
+      document.getElementById("app").innerHTML = pageHeader("知识库管理", "维护模块标题和 Markdown 正文，右侧实时预览。", adminActions) + `
+        <div class="grid two-col">
+          <section class="card"><div class="card-body">
+            <div class="split-actions">
+              <h2 class="card-title">模块列表</h2>
+              <button type="button" id="newModule">新增</button>
+            </div>
+            <div class="toolbar">
+              <input id="mdImport" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple>
+              <span class="muted">可批量导入本地 Markdown 文件</span>
+            </div>
+            <div class="module-list">
+              ${modules.map(m => `<button type="button" class="module-item ${m.id === selectedModuleId ? "active" : ""}" data-module="${m.id}">
+                <strong>${esc(m.title)}</strong><span class="badge blue">${esc(m.stage || "模块")}</span>
+              </button>`).join("")}
+            </div>
+          </div></section>
+          <section class="card"><div class="card-body">
+            ${current ? moduleEditor(current) : `<div class="empty">请新增一个知识模块</div>`}
+          </div></section>
+        </div>`;
+
+      document.querySelectorAll("[data-module]").forEach(btn => {
+        btn.onclick = () => { selectedModuleId = btn.dataset.module; renderKnowledgeAdmin(); };
+      });
+      document.getElementById("newModule").onclick = () => {
+        const list = getModules();
+        const module = { id: uid("module"), title: "新知识模块", stage: "自定义", content: "# 新知识模块\n\n请在这里输入 Markdown 正文。" };
+        list.push(module);
+        save(KEYS.modules, list);
+        selectedModuleId = module.id;
+        renderKnowledgeAdmin();
+      };
+      document.getElementById("mdImport").onchange = importMarkdownFiles;
+      const updateSeed = document.getElementById("updateSeed");
+      if (updateSeed) updateSeed.onclick = updateSeedDataOnly;
+      document.getElementById("resetData").onclick = resetData;
+      bindModuleEditor(current);
+    }
+
+    async function importMarkdownFiles(event) {
+      const files = [...event.target.files];
+      if (!files.length) return;
+      const imported = [];
+      for (const file of files) {
+        const content = await file.text();
+        imported.push({
+          id: uid("module"),
+          title: file.name.replace(/\.(md|markdown)$/i, ""),
+          stage: "导入资料",
+          content
+        });
+      }
+      const modules = getModules().concat(imported);
+      save(KEYS.modules, modules);
+      selectedModuleId = imported[0].id;
+      toast(`已导入 ${imported.length} 个 Markdown 文件`);
+      renderKnowledgeAdmin();
+    }
+
+    function moduleEditor(current) {
+      return `<div class="form-row">
+        <div><label>阶段</label><input id="moduleStage" value="${esc(current.stage || "")}"></div>
+        <div><label>标题</label><input id="moduleTitle" value="${esc(current.title)}"></div>
+      </div>
+      <label>Markdown 正文</label>
+      <textarea id="moduleContent" style="min-height:260px">${esc(current.content)}</textarea>
+      <div class="toolbar" style="margin-top:12px">
+        <button type="button" id="saveModule">保存模块</button>
+        <button type="button" class="danger" id="deleteModule">删除模块</button>
+      </div>
+      <h2 class="card-title">实时预览</h2>
+      <div id="modulePreview" class="preview-pane markdown">${markedHtml(current.content)}</div>`;
+    }
+
+    function bindModuleEditor(current) {
+      if (!current) return;
+      const title = document.getElementById("moduleTitle");
+      const stage = document.getElementById("moduleStage");
+      const content = document.getElementById("moduleContent");
+      const preview = document.getElementById("modulePreview");
+      content.oninput = () => preview.innerHTML = markedHtml(content.value);
+      document.getElementById("saveModule").onclick = () => {
+        const modules = getModules();
+        const idx = modules.findIndex(m => m.id === current.id);
+        modules[idx] = { ...modules[idx], title: title.value.trim() || "未命名模块", stage: stage.value.trim(), content: content.value };
+        save(KEYS.modules, modules);
+        toast("知识模块已保存");
+        renderKnowledgeAdmin();
+      };
+      document.getElementById("deleteModule").onclick = () => {
+        if (!confirm("确认删除该知识模块？相关题目不会自动删除。")) return;
+        const modules = getModules().filter(m => m.id !== current.id);
+        save(KEYS.modules, modules);
+        selectedModuleId = modules[0]?.id || "";
+        toast("知识模块已删除");
+        renderKnowledgeAdmin();
+      };
+    }
+
+    function renderQuestionAdmin() {
+      const modules = getModules();
+      const questions = getQuestions();
+      const selectedQuestionId = sessionStorage.getItem("recruit_selected_question") || "";
+      const current = questions.find(item => item.id === selectedQuestionId) || null;
+      document.getElementById("app").innerHTML = pageHeader("题库管理", "维护单选、多选、判断、问答题，并查看全部考试记录。") + `
+        <div class="grid two-col">
+          <section class="card"><div class="card-body">
+            <div class="split-actions">
+              <h2 class="card-title">题目列表</h2>
+              <button type="button" id="newQuestion">新增</button>
+            </div>
+            <div class="module-list">
+              ${questions.map(item => `<button type="button" class="module-item ${current?.id === item.id ? "active" : ""}" data-question="${item.id}">
+                <strong>${esc(item.stem)}</strong>
+                <span class="badge blue">${esc(modules.find(m => m.id === item.moduleId)?.title || "未知模块")}</span>
+                <span class="badge gray">${esc(item.type)}</span>
+                <span class="badge amber">${Number(item.points || 10)}分</span>
+                <span class="badge green">${esc(item.difficulty || "中等")}</span>
+              </button>`).join("") || `<div class="empty">暂无题目</div>`}
+            </div>
+          </div></section>
+          <section class="card"><div class="card-body">
+            ${questionEditor(current, modules)}
+          </div></section>
+        </div>
+        <section class="card" style="margin-top:16px"><div class="card-body">
+          <h2 class="card-title">全部考试记录</h2>
+          ${examRecordsTable(load(KEYS.examRecords, []), true)}
+        </div></section>`;
+
+      document.querySelectorAll("[data-question]").forEach(btn => {
+        btn.onclick = () => {
+          sessionStorage.setItem("recruit_selected_question", btn.dataset.question);
+          renderQuestionAdmin();
+        };
+      });
+      document.getElementById("newQuestion").onclick = () => {
+        const list = getQuestions();
+        const question = q(uid("question"), modules[0]?.id || "", "单选", "新题目", ["选项A", "选项B", "选项C", "选项D"], ["A"], "请输入解析。", 10, "中等", "");
+        list.unshift(question);
+        save(KEYS.questions, list);
+        sessionStorage.setItem("recruit_selected_question", question.id);
+        renderQuestionAdmin();
+      };
+      bindQuestionEditor(current);
+    }
+
+    function questionEditor(current, modules) {
+      if (!current) return `<div class="empty">请选择或新增一道题</div>`;
+      return `<div class="form-row">
+        <div><label>模块</label><select id="qModule">${modules.map(m => `<option value="${m.id}" ${m.id === current.moduleId ? "selected" : ""}>${esc(m.title)}</option>`).join("")}</select></div>
+        <div><label>题型</label><select id="qType">${["单选", "多选", "判断", "问答"].map(t => `<option ${t === current.type ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+      </div>
+      <div class="form-row">
+        <div><label>分值</label><input id="qPoints" type="number" min="1" max="100" step="1" value="${Number(current.points || 10)}"></div>
+        <div><label>难度</label><select id="qDifficulty">${["中等", "中高", "高"].map(t => `<option ${t === (current.difficulty || "中等") ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+      </div>
+      <label>题目</label><textarea id="qStem">${esc(current.stem)}</textarea>
+      <div id="optionFields" class="form-row">
+        ${[0, 1, 2, 3].map(i => `<div><label>选项 ${String.fromCharCode(65 + i)}</label><input id="qOpt${i}" value="${esc((current.options || [])[i] || "")}"></div>`).join("")}
+      </div>
+      <div id="answerFields" class="form-row">
+        <div><label>正确答案（如 A 或 A,B）</label><input id="qAnswer" value="${esc((current.answer || []).join(","))}"></div>
+        <div><label>解析</label><input id="qAnalysis" value="${esc(current.analysis || "")}"></div>
+      </div>
+      <div id="essayFields" class="grid">
+        <div><label>参考答案</label><textarea id="qEssayAnswer">${esc(current.analysis || "")}</textarea></div>
+        <div><label>评分要点</label><textarea id="qRubric">${esc(current.rubric || "")}</textarea></div>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="saveQuestion">保存题目</button>
+        <button type="button" class="danger" id="deleteQuestion">删除题目</button>
+      </div>
+      <p class="muted">判断题建议使用 A=正确，B=错误，C/D 留空。问答题不使用选项，考试提交后按参考答案和评分要点自评。</p>`;
+    }
+
+    function bindQuestionEditor(current) {
+      if (!current) return;
+      toggleQuestionFields();
+      document.getElementById("qType").onchange = e => {
+        if (e.target.value === "判断") {
+          document.getElementById("qOpt0").value = "正确";
+          document.getElementById("qOpt1").value = "错误";
+          document.getElementById("qOpt2").value = "";
+          document.getElementById("qOpt3").value = "";
+        }
+        toggleQuestionFields();
+      };
+      document.getElementById("saveQuestion").onclick = () => {
+        const type = document.getElementById("qType").value;
+        const isEssay = type === "问答";
+        const options = isEssay ? [] : [0, 1, 2, 3].map(i => document.getElementById("qOpt" + i).value.trim()).filter(Boolean);
+        const answer = isEssay ? [] : document.getElementById("qAnswer").value.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
+        const analysis = isEssay ? document.getElementById("qEssayAnswer").value.trim() : document.getElementById("qAnalysis").value.trim();
+        if (!document.getElementById("qStem").value.trim() || (!isEssay && (!options.length || !answer.length)) || (isEssay && !analysis)) {
+          toast(isEssay ? "请填写题目和参考答案" : "请填写题目、选项和正确答案");
+          return;
+        }
+        const list = getQuestions();
+        const idx = list.findIndex(item => item.id === current.id);
+        list[idx] = {
+          ...list[idx],
+          moduleId: document.getElementById("qModule").value,
+          type,
+          stem: document.getElementById("qStem").value.trim(),
+          options,
+          answer,
+          analysis,
+          points: Number(document.getElementById("qPoints").value || 10),
+          difficulty: document.getElementById("qDifficulty").value,
+          rubric: isEssay ? document.getElementById("qRubric").value.trim() : ""
+        };
+        save(KEYS.questions, list);
+        toast("题目已保存");
+        renderQuestionAdmin();
+      };
+      document.getElementById("deleteQuestion").onclick = () => {
+        if (!confirm("确认删除该题目？")) return;
+        save(KEYS.questions, getQuestions().filter(item => item.id !== current.id));
+        sessionStorage.removeItem("recruit_selected_question");
+        toast("题目已删除");
+        renderQuestionAdmin();
+      };
+    }
+
+    function toggleQuestionFields() {
+      const isEssay = document.getElementById("qType")?.value === "问答";
+      document.getElementById("optionFields")?.classList.toggle("hidden", isEssay);
+      document.getElementById("answerFields")?.classList.toggle("hidden", isEssay);
+      document.getElementById("essayFields")?.classList.toggle("hidden", !isEssay);
+    }
+
+    function renderWorkAdmin() {
+      document.getElementById("app").innerHTML = pageHeader("工作记录", "管理员只读查看全部实习工作记录，按日期倒序。") + `
+        <section class="card"><div class="card-body">${workTable(load(KEYS.workLogs, []), true)}</div></section>`;
+    }
+
+    function renderReviewAdmin() {
+      document.getElementById("app").innerHTML = pageHeader("复盘", "管理员只读查看全部 KPT 复盘，按日期倒序。") + `
+        <section class="card"><div class="card-body">${reviewTable(load(KEYS.reviews, []), true)}</div></section>`;
+    }
+
+    function workTable(logs) {
+      const rows = sortByDate(logs).map(item => `<tr>
+        <td class="nowrap">${esc(item.date)}</td>
+        <td>${esc(item.internName)}</td>
+        <td>${esc(item.hours)}</td>
+        <td>${esc(item.content)}</td>
+      </tr>`).join("");
+      return rows ? `<div class="table-wrap"><table><thead><tr><th>日期</th><th>姓名</th><th>小时数</th><th>工作内容</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty">暂无工作记录</div>`;
+    }
+
+    function reviewTable(reviews) {
+      const rows = sortByDate(reviews).map(item => `<tr>
+        <td class="nowrap">${esc(item.date)}</td>
+        <td>${esc(item.internName)}</td>
+        <td>${esc(item.keep)}</td>
+        <td>${esc(item.problem)}</td>
+        <td>${esc(item.tryText)}</td>
+        <td>${esc(item.summary)}</td>
+      </tr>`).join("");
+      return rows ? `<div class="table-wrap"><table><thead><tr><th>日期</th><th>姓名</th><th>Keep</th><th>Problem</th><th>Try</th><th>总结</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty">暂无复盘记录</div>`;
+    }
+
+    function examRecordsTable(records) {
+      const rows = records.map(item => `<tr>
+        <td class="nowrap">${formatTime(item.submittedAt)}</td>
+        <td>${esc(item.internName || "实习生")}</td>
+        <td>${esc(item.moduleTitle)}</td>
+        <td><strong>${item.score}</strong></td>
+        <td><span class="${item.passed ? "badge green" : "badge amber"}">${item.passed ? "及格" : "未及格"}</span></td>
+        <td>${item.correctCount}/${item.totalCount}</td>
+        <td>${Number(item.objectiveEarned ?? 0)}/${Number(item.objectiveTotal ?? 0)}</td>
+        <td>${Number(item.essayEarned ?? 0)}/${Number(item.essayTotal ?? 0)}</td>
+        <td>${item.autoSubmit ? "自动交卷" : "手动提交"}</td>
+        <td>${examDetail(item.details || [])}</td>
+      </tr>`).join("");
+      return rows ? `<div class="table-wrap"><table><thead><tr><th>提交时间</th><th>姓名</th><th>模块</th><th>得分</th><th>状态</th><th>正确数</th><th>客观题</th><th>问答题</th><th>方式</th><th>详情</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty">暂无考试记录</div>`;
+    }
+
+    function examDetail(details) {
+      if (!details.length) return "";
+      return `<details><summary>查看</summary>${details.map((d, index) => `<div class="result-line">
+        <strong>${index + 1}. ${esc(d.type)} · ${Number(d.points || 0)}分</strong>
+        <div>${esc(d.stem)}</div>
+        ${d.type === "问答" ? `
+          <div>作答：${esc(d.userAnswerText || "未作答")}</div>
+          <div>自评：${Number(d.selfScore || 0)} 分</div>
+          <div class="muted">参考：${esc(d.analysis || "")}</div>
+        ` : `
+          <div>作答：${(d.userAnswer || []).join(", ") || "未作答"}；正确：${(d.answer || []).join(", ")}</div>
+          <div>${d.isCorrect ? "正确" : "错误"}</div>
+        `}
+      </div>`).join("")}</details>`;
+    }
+
+    function sortByDate(list) {
+      return [...list].sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt)));
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")} ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function resetData() {
+      if (!confirm("确认重置为示例数据？这会清空当前本地保存的学习状态、题库、记录和复盘。")) return;
+      save(KEYS.modules, seedModules);
+      save(KEYS.questions, seedQuestions);
+      save(KEYS.examRecords, []);
+      save(KEYS.workLogs, []);
+      save(KEYS.reviews, []);
+      save(KEYS.learningStatus, {});
+      localStorage.setItem(KEYS.seedVersion, SEED_VERSION);
+      selectedModuleId = "";
+      toast("已重置为示例数据");
+      renderKnowledgeAdmin();
+    }
+
+    function updateSeedDataOnly() {
+      if (!confirm("确认更新示例课程和题库？这会覆盖当前知识库和题库，但保留考试记录、工作记录、复盘和学习状态。")) return;
+      save(KEYS.modules, seedModules);
+      save(KEYS.questions, seedQuestions);
+      localStorage.setItem(KEYS.seedVersion, SEED_VERSION);
+      selectedModuleId = seedModules[0]?.id || "";
+      toast("已更新为新版课程和题库");
+      renderKnowledgeAdmin();
+    }
+  </script>
+
+
+</body></html>
